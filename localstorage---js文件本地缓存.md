@@ -1,5 +1,5 @@
 # JS本地缓存方案
-> Seajs-localstorage作为一个seajs的插件，本质上是为了模拟Html5自身的application cache，因为application cache有其先天不足，所以才有了这个插件。出于对优化前端的性能考虑，就打算用[JS本地缓存](http://km.oa.com/group/19976/articles/show/153673?kmref=search)试试水，本文且就其源码做一些分析以及其实践经验总结。
+> Seajs-localstorage作为一个seajs的插件，本质上是为了模拟Html5自身的application cache，因为application cache有其先天不足，所以才有了这个插件。出于对优化前端的性能考虑，就打算用[JS本地缓存]()试试水，本文且就其源码做一些分析以及其实践经验总结。
 
 首先来看下程序的逻辑图，代码不多，逻辑也比较简单。看源码请猛戳[seajs-localStorage](https://github.com/QzoneTouch/commonWidget/blob/master/seajs-plugin/src/seajs-localcache.js).
 ![Alt text](./JS本地缓存.jpg)
