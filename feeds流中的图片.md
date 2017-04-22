@@ -1,10 +1,10 @@
-##feeds流中的图片
+## feeds流中的图片
 先来看看常见的产品中的feeds流中的布局：
-####1、朋友圈
+#### 1、朋友圈
 纯客户端的feeds流，单张图片大图显示，这里肯定也限制了最大高度或者宽度。大于一张图片则以正方形显示，一共显示9张图，九宫格，多了就不排列了。
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/11.pic_hd.png)
 
-####2、QQ空间
+#### 2、QQ空间
 单张图片，这里我发了几张测试图片，包括正常的横图，和长度很长的图，高度很高的图。发现最终都显示的很小，max-width或者max-height为100，当然这里不是用css提前写死，而是动态计算出来。图片的宽高由CGI返回，这也就不难计算了，等比缩放就行。
 ```
 element.style {
@@ -22,15 +22,15 @@ element.style {
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/9.pic_hd.jpg)
 多张图片，这个就更好实现了，用background-image就行，也不用提前知道大小，设置background-position的位置，还有裁剪的方式，一般也就居中显示了。
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/8.pic_hd.png)
-####3、兴趣部落
+#### 3、兴趣部落
 兴趣部落的图片很简单粗暴，之间采用了background-image的方式，不管多图还是单图，统一正方形显示。
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/12.pic_hd.jpg)
-####4、淘宝社区
+#### 4、淘宝社区
 下面是淘宝客户端的截图，不知道内部的实现是原生还是web页面，其图片的布局也是和兴趣部落一致，多图单图显示方式一样。
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/13.pic_hd.jpg)
 
 总结以上几点，在feeds流中通常会遇到这几种常见的图片布局：
-#####1、宽高比例协调，固定最大宽高度，宽高等比缩放
+##### 1、宽高比例协调，固定最大宽高度，宽高等比缩放
 ```
 <img class="ame-post_index-post-img-box" src="xxxx"/>
 
@@ -52,7 +52,7 @@ element.style {
 }
 ```
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/4.pic_hd.png)
-#####2、宽高比例不协调，局部显示
+##### 2、宽高比例不协调，局部显示
 利用background-image布局
 ```
 // 高度很大
@@ -85,7 +85,7 @@ element.style {
 }
 ```
 ![Alt text](http://iamaddy.github.io/img/feeds_pic/5.pic_hd.png)
-#####3、多张图片，长宽固定
+##### 3、多张图片，长宽固定
 也是利用background-image布局
 ```
 .game-post_index-post-img-wrap_multi .game-post_index-post-img-box {
